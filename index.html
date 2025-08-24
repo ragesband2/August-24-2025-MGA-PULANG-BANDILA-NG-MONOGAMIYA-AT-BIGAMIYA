@@ -1,0 +1,186 @@
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Pulang Bandila ng Monogamiya at Bigamiya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .flags {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .flag {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            height: 80px;
+            width: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        
+        .flag::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
+            z-index: 10;
+        }
+        
+        .flag:hover::after {
+            opacity: 1;
+            top: calc(100% + 5px);
+        }
+        
+        .summary {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .summary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 600px) {
+            .flags {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            
+            .flag {
+                height: 60px;
+                width: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ MGA PULANG BANDILA NG MONOGAMIYA AT BIGAMIYA ⚠️</h1>
+        
+        <div class="flags">
+            <div class="flag" data-text="Mga lihim na kasal o relasyon" onclick="speak('Mga lihim na kasal o relasyon')">🗝️</div>
+            <div class="flag" data-text="Di maipaliwanag na pagkawala sa mahahalagang pangyayari" onclick="speak('Di maipaliwanag na pagkawala sa mahahalagang pangyayari')">⏰</div>
+            <div class="flag" data-text="Hindi tugmang kuwento tungkol sa personal na buhay" onclick="speak('Hindi tugmang kuwento tungkol sa personal na buhay')">🤥</div>
+            <div class="flag" data-text="Pag-iwas sa pagpapakilala sa pamilya" onclick="speak('Pag-iwas sa pagpapakilala sa pamilya')">👪</div>
+            <div class="flag" data-text="Kasikatan sa pananalapi o pagtutol sa pakikipagsama sa banko" onclick="speak('Kasikatan sa pananalapi o pagtutol sa pakikipagsama sa banko')">💰</div>
+            <div class="flag" data-text="Maraming singsing ng kasal o mga alahas" onclick="speak('Maraming singsing ng kasal o mga alahas')">💍</div>
+            <div class="flag" data-text="Pagtutol sa pagbabahagi ng talaan ng kontak" onclick="speak('Pagtutol sa pagbabahagi ng talaan ng kontak')">📱</div>
+            <div class="flag" data-text="Emosyonal na pagkaatras sa mga anibersaryo" onclick="speak('Emosyonal na pagkaatras sa mga anibersaryo')">💔</div>
+            <div class="flag" data-text="Hindi kagustuhan na talakayin ang plano sa hinaharap" onclick="speak('Hindi kagustuhan na talakayin ang plano sa hinaharap')">🚫</div>
+            <div class="flag" data-text="Pangungusap na depensibo kapag tinanong" onclick="speak('Pangungusap na depensibo kapag tinanong')">😠</div>
+        </div>
+        
+        <div class="summary" onclick="speakSummary()">
+            📋 Kung napansin mo ang maraming pulang bandila, tiwala sa iyong instinto. Ang malusog na relasyon ay nakabatay sa katapatan, kalinawan, at paggalang sa isa't isa. Humiling ng propesyonal na gabay kung meron kang hinihinalang pandaraya o manipulasyon sa iyong relasyon.
+        </div>
+    </div>
+    <script>
+        function speak(text) {
+            // Tiyaking suportado ang speech synthesis
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Itakda ang mga setting ng boses
+                utterance.rate = 0.9;      // Mas mabagal na bilis para mas madaling maintindihan
+                utterance.pitch = 1.0;     // Normal na pitso
+                utterance.volume = 1.0;    // Buong bolume
+                
+                // Subukan na magtakda ng babaeng boses (karaniwan para sa AI assistant)
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => 
+                    voice.name.includes('Female') || 
+                    voice.name.toLowerCase().includes('samantha') ||
+                    voice.lang === 'en-US'
+                );
+                
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                // Sabihin ang teksto
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Pasensiya, hindi suportado ng iyong browser ang text-to-speech!");
+            }
+        }
+        
+        function speakSummary() {
+            speak("Kung napansin mo ang maraming pulang bandila, tiwala sa iyong instinto. Ang malusog na relasyon ay nakabatay sa katapatan, kalinawan, at paggalang sa isa't isa. Humiling ng propesyonal na gabay kung mayroon kang hinihinalang pandaraya o manipulasyon sa iyong relasyon.");
+        }
+        
+        // Mag-load ng mga boses matapos i-load ang pahina
+        window.addEventListener('load', () => {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.onvoiceschanged = () => {
+                    // Matagumpay na naload ang mga boses
+                };
+            }
+        });
+    </script>
+</body>
+</html>
